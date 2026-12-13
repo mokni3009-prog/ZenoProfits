@@ -5,6 +5,8 @@ import android.content.pm.ActivityInfo
 import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.View
 import android.view.WindowInsets
@@ -26,6 +28,13 @@ class MainActivity : Activity() {
 
     private lateinit var root: LinearLayout
     private lateinit var statusView: TextView
+    private val handler = Handler(Looper.getMainLooper())
+    private val poller = object : Runnable {
+        override fun run() {
+            refresh()
+            handler.postDelayed(this, POLL_MS)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,6 +66,14 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         enterImmersive()
+        handler.removeCallbacks(poller)
+        handler.postDelayed(poller, POLL_MS)
+        refresh()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(poller)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -342,5 +359,6 @@ class MainActivity : Activity() {
         private const val DATA_URL =
             "https://raw.githubusercontent.com/mokni3009-prog/ZenoProfits/main/data.json"
         private const val CACHE_FILE = "data-cache.json"
+        private const val POLL_MS = 30_000L
     }
 }
