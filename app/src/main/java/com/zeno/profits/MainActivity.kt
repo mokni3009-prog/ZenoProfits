@@ -11,6 +11,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -52,9 +53,9 @@ class MainActivity : Activity() {
         }
         scroll.addView(
             root,
-            ScrollView.LayoutParams(
-                ScrollView.LayoutParams.MATCH_PARENT,
-                ScrollView.LayoutParams.WRAP_CONTENT
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
             )
         )
         setContentView(scroll)
@@ -290,9 +291,9 @@ class MainActivity : Activity() {
             isFillViewport = true
             addView(
                 view,
-                HorizontalScrollView.LayoutParams(
-                    HorizontalScrollView.LayoutParams.MATCH_PARENT,
-                    HorizontalScrollView.LayoutParams.WRAP_CONTENT
+                HorizontalFrameLayout.LayoutParams(
+                    HorizontalFrameLayout.LayoutParams.MATCH_PARENT,
+                    HorizontalFrameLayout.LayoutParams.WRAP_CONTENT
                 )
             )
         }
