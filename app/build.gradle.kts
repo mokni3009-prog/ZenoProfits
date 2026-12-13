@@ -22,7 +22,7 @@ android {
     signingConfigs {
         create("release") {
             if (!keystorePath.isNullOrBlank()) {
-                storeFile = file(keystorePath)
+                storeFile.set(file(keystorePath))
                 storePassword = keystorePassword
                 this.keyAlias = keyAlias
                 this.keyPassword = keyPassword
