@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F6F8FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#EDF2F9</color>
+    <color name="header_bg">#1B2B47</color>
+    <color name="header_text">#FFFFFF</color>
+    <color name="text">#14213A</color>
+    <color name="muted">#5B6B85</color>
+    <color name="accent">#B8860B</color>
+    <color name="positive">#15803D</color>
+    <color name="border">#C9D4E6</color>
+</resources>
