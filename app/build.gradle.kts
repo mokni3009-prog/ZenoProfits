@@ -2,10 +2,10 @@ plugins {
     id("com.android.application")
 }
 
-val keystorePath = System.getenv("KEYSTORE_PATH")
-val keystorePassword = System.getenv("KEYSTORE_PASSWORD")
-val keyAlias = System.getenv("KEY_ALIAS")
-val keyPassword = System.getenv("KEY_PASSWORD") ?: keystorePassword
+val keystorePath = (project.findProperty("keystorePath") as String?) ?: System.getenv("KEYSTORE_PATH")
+val keystorePassword = (project.findProperty("keystorePassword") as String?) ?: System.getenv("KEYSTORE_PASSWORD")
+val keyAlias = (project.findProperty("keyAlias") as String?) ?: System.getenv("KEY_ALIAS")
+val keyPassword = (project.findProperty("keyPassword") as String?) ?: System.getenv("KEY_PASSWORD") ?: keystorePassword
 
 android {
     namespace = "com.zeno.profits"
@@ -22,7 +22,7 @@ android {
     signingConfigs {
         create("release") {
             if (!keystorePath.isNullOrBlank()) {
-                storeFile.set(file(keystorePath))
+                storeFile = file(keystorePath)
                 storePassword = keystorePassword
                 this.keyAlias = keyAlias
                 this.keyPassword = keyPassword

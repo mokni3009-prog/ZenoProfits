@@ -43,7 +43,7 @@ jobs:
         run: |
           echo "KEYSTORE_PATH=$KEYSTORE_PATH"
           ls -la "$KEYSTORE_PATH"
-          gradle :app:assembleRelease --stacktrace --no-daemon
+          gradle :app:assembleRelease --stacktrace --no-daemon -PkeystorePath="$KEYSTORE_PATH" -PkeystorePassword="$KEYSTORE_PASSWORD" -PkeyAlias="$KEY_ALIAS" -PkeyPassword="$KEY_PASSWORD"
       - name: Verify APK
         run: |
           APK=$(find app/build/outputs/apk/release -name "*.apk" | head -1)
