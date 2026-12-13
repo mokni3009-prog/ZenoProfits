@@ -20,12 +20,13 @@ android {
     }
 
     signingConfigs {
-        if (!keystorePath.isNullOrBlank()) {
-            create("release") {
+        create("release") {
+            if (!keystorePath.isNullOrBlank()) {
                 storeFile = file(keystorePath)
                 storePassword = keystorePassword
                 this.keyAlias = keyAlias
                 this.keyPassword = keyPassword
+                storeType = "PKCS12"
             }
         }
     }

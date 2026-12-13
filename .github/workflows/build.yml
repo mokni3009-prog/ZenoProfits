@@ -40,7 +40,10 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle :app:assembleRelease --stacktrace --no-daemon
+        run: |
+          echo "KEYSTORE_PATH=$KEYSTORE_PATH"
+          ls -la "$KEYSTORE_PATH"
+          gradle :app:assembleRelease --stacktrace --no-daemon
       - name: Verify APK
         run: |
           APK=$(find app/build/outputs/apk/release -name "*.apk" | head -1)
