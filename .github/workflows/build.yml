@@ -20,7 +20,7 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
           echo "sdk.dir=$ANDROID_HOME" > local.properties
       - name: Install Gradle (current)
         run: |
@@ -47,8 +47,8 @@ jobs:
           cp "$APK" ZenoProfits-v1.0.0-universal.apk
           echo "APK=ZenoProfits-v1.0.0-universal.apk" >> "$GITHUB_ENV"
           ls -la ZenoProfits-v1.0.0-universal.apk
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging ZenoProfits-v1.0.0-universal.apk | head -20
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs ZenoProfits-v1.0.0-universal.apk | head -10
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging ZenoProfits-v1.0.0-universal.apk | head -20
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs ZenoProfits-v1.0.0-universal.apk | head -10
           sha256sum ZenoProfits-v1.0.0-universal.apk | tee ZenoProfits-v1.0.0-universal.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
