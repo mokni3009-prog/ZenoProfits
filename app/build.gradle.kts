@@ -19,23 +19,20 @@ android {
         versionName = "1.0.0"
     }
 
-    signingConfigs {
-        create("release") {
-            if (!keystorePath.isNullOrBlank()) {
-                storeFile = file(keystorePath)
-                storePassword = keystorePassword
-                this.keyAlias = keyAlias
-                this.keyPassword = keyPassword
-                storeType = "PKCS12"
-            }
-        }
+    val releaseSigning = signingConfigs.create("release")
+    if (!keystorePath.isNullOrBlank()) {
+        releaseSigning.storeFile = file(keystorePath)
+        releaseSigning.storePassword = keystorePassword
+        releaseSigning.keyAlias = keyAlias
+        releaseSigning.keyPassword = keyPassword
+        releaseSigning.storeType = "PKCS12"
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
             if (!keystorePath.isNullOrBlank()) {
-                signingConfig = signingConfigs.getByName("release")
+                signingConfig = releaseSigning
             }
         }
     }
